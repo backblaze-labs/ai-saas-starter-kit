@@ -137,9 +137,8 @@ the same shape — set the root directory to `services/api`, install with
 > ℹ️ **Signup email deliverability.** `/auth/confirm` handles Supabase's default
 > confirmation link out of the box, so signup works on the free tier with no email
 > config. But the built-in sender is rate-limited to a few emails/hour, and the
-> single-use link can be **consumed by corporate mail scanners** (Proofpoint URL
-> Defense, Microsoft SafeLinks, Mimecast) before the user clicks — which surfaces
-> as `confirmation-failed`. For production, configure a **custom SMTP provider**
+> single-use link can be **consumed by corporate mail scanners** before the
+> user clicks — which surfaces as `confirmation-failed`. For production, configure a **custom SMTP provider**
 > (Resend/Postmark/SES) with a verified sending domain; this also unlocks a branded
 > `token_hash` template that confirms across devices.
 

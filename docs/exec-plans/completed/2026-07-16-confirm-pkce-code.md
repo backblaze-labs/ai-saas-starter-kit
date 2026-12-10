@@ -13,7 +13,7 @@ was a flow mismatch, not link expiry:
   route only handled `token_hash` and never called `exchangeCodeForSession`, so it
   always fell through to `/signin?error=confirmation-failed` — the "invalid or
   expired" message the user saw.
-- A corporate mail scanner (Proofpoint URL Defense) was a secondary factor: it
+- A corporate mail scanner was a secondary factor: it
   pre-fetches links and can consume the single-use token before the user clicks.
 
 ## Fix
@@ -31,9 +31,8 @@ app for production — see docs/deployment.md.
   the link must be opened in the **same browser** that signed up. Cross-device
   confirmation needs the `token_hash` template (which needs custom SMTP on a
   hosted free-tier project).
-- Link-based confirmation is inherently fragile behind mail scanners (Proofpoint,
-  SafeLinks, Mimecast) that pre-consume one-time links. Test with a personal /
-  non-scanning address; production should use a verified sending domain.
+- Link-based confirmation is inherently fragile behind mail scanners that pre-consume one-time
+  links. Test with a personal / non-scanning address; production should use a verified sending domain.
 
 ## Steps
 1. `apps/web/src/app/auth/confirm/route.ts`: add the `code` branch (done).
