@@ -59,7 +59,7 @@ signed-in user, and introduce the first real database (profiles + roles).
   the link must be opened in the **same browser** that signed up. Cross-device
   confirmation needs the `token_hash` template (a custom template → custom SMTP on
   hosted free tier).
-- Corporate mail scanners (Proofpoint URL Defense, Microsoft SafeLinks, Mimecast)
+- Corporate mail scanners
   pre-fetch links and can consume the single-use token before the user clicks,
   yielding `confirmation-failed`. Use a non-scanning address for testing; production
   should use a verified sending domain.
